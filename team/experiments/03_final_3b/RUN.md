@@ -150,11 +150,11 @@ CUDA_VISIBLE_DEVICES=0 python scripts/evaluate.py \
    Il modello va consegnato, ma **non su GitHub**: va caricato su Google Drive o nello spazio indicato dal corso.
 2. **Caricare i risultati nella repo**, sul branch `dev`:
    ```bash
-   mkdir -p team/run_finale_3B_K2_naive/results
-   tar -xzf final_3b_results_*.tar.gz -C team/run_finale_3B_K2_naive/results --strip-components=1
-   cp final_3b_console.log team/run_finale_3B_K2_naive/results/
-   [ -f runs/looped_naive_3b/evaluation.json ] && cp runs/looped_naive_3b/evaluation.json team/run_finale_3B_K2_naive/results/looped_naive_3b/
-   git add team/run_finale_3B_K2_naive/results
+   mkdir -p team/experiments/03_final_3b/results
+   tar -xzf final_3b_results_*.tar.gz -C team/experiments/03_final_3b/results --strip-components=1
+   cp final_3b_console.log team/experiments/03_final_3b/results/
+   [ -f runs/looped_naive_3b/evaluation.json ] && cp runs/looped_naive_3b/evaluation.json team/experiments/03_final_3b/results/looped_naive_3b/
+   git add team/experiments/03_final_3b/results
    git commit -m "Final 3B run results: K=2 naive"
    git push origin dev
    ```

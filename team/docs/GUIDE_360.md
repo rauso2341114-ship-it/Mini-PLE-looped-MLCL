@@ -123,7 +123,7 @@ The round-2 scripts are already on this repo's `main`:
 - `scripts/summarize_round2.py` builds the summary;
 - `SEED` is now an option in `scripts/train.sh`.
 
-Step-by-step instructions are in [`team/RUN_ON_GPU.md`](RUN_ON_GPU.md).
+Step-by-step instructions are in [`team/experiments/01_pilots/RUN.md`](../experiments/01_pilots/RUN.md).
 
 The round-2 launcher keeps the **identical pilot recipe** (1,000 steps, 163.84M tokens, same warmup, mixture, cooldown and validation grid, same data folder) and adds:
 

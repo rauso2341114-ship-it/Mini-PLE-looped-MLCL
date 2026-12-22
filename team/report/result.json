@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "draft_preliminary_single_seed",
+  "track": "A (primary); B reported as secondary",
+  "run_name": "looped_naive_3b",
+  "hypothesis": "Running MiniPLE blocks 6-13 twice with shared weights (26 virtual layers, same 146,496,016 parameters) lowers full-vocabulary validation CE at the fixed 3B-token budget.",
+  "code_revision_or_patch": "f427643",
+  "command": "bash scripts/run_3b_experiment.sh  (CANDIDATE=naive default)",
+  "seed": 1337,
+  "starting_condition": "random initialization",
+  "base_checkpoint_sha256": null,
+  "inherited_training_tokens": 0,
+  "parameters": {
+    "unique_total_during_training": 146496016,
+    "trainable": 146496016,
+    "active_per_token": 146496016,
+    "auxiliary": 0,
+    "deployed": 146496016
+  },
+  "data": {
+    "manifest": "baselines/3b/data_manifest.json (all 6 SHA256 checks match: team/experiments/03_final_3b/results/final_3b_env/data_sha256_check.txt)",
+    "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+    "sources_and_revisions": [
+      "openbmb/Ultra-FineWeb@02c85641e3d19a854be2e09139c25adaa9518063",
+      "openbmb/Ultra-FineWeb-L3@bc3b1ba986fcaef6871b9790a413b16267c2de0f"
+    ],
+    "mixture_by_token_count": "professor default: L2 until 1,499,955,200; 75/12.5/12.5 until 2,099,937,280; 50/25/25 until 2,999,910,400",
+    "nonpadding_token_exposures": 2999910400,
+    "replayed_tokens": 0,
+    "auxiliary_prediction_events": null,
+    "sft_unmasked_response_tokens": null
+  },
+  "training": {
+    "effective_batch_tokens": 163840,
+    "context_length": 2048,
+    "optimizer_and_schedule": "MuonAdamW (Muon 8e-4, AdamW 6e-4, wd 0.1); WSD: warmup 62 steps, stable to 12,817, linear cooldown to 18,310; sampled softmax then full softmax",
+    "precision": "bf16",
+    "eval_grid_tokens": 40960000,
+    "all_attempts_gpu_hours": 25.9
+  },
+  "evaluation": {
+    "final_ce": 2.9880669489502907,
+    "target_ce": 3.0082439556717873,
+    "target_reached": true,
+    "preceding_evaluation": {
+      "step": 17250,
+      "tokens": 2826240000,
+      "ce": 3.012037940323353
+    },
+    "qualifying_evaluation": {
+      "step": 17500,
+      "tokens": 2867200000,
+      "ce": 3.005001373589039,
+      "checkpoint_sha256": "5873d40c76194ef745f63e96d59feecf8d2138abfab260ad3c76ed823cd20d04"
+    },
+    "actual_evaluation_token_positions": "every 40,960,000 tokens (250 steps) plus the final step; 74 evaluations, see results/looped_naive_3b/metrics.jsonl",
+    "checkpoint_sha256": "4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27",
+    "benchmark_outputs": [
+      {
+        "task": "hellaswag",
+        "metric": "acc_norm",
+        "value": 0.3331009759012149,
+        "stderr": 0.004703590558552376,
+        "examples": 10042
+      },
+      {
+        "task": "piqa",
+        "metric": "acc",
+        "value": 0.6441784548422198,
+        "stderr": 0.011170294934656995,
+        "examples": 1838
+      },
+      {
+        "task": "arc_easy",
+        "metric": "acc",
+        "value": 0.5437710437710438,
+        "stderr": 0.0102203943837221,
+        "examples": 2376
+      },
+      {
+        "task": "arc_challenge",
+        "metric": "acc_norm",
+        "value": 0.24914675767918087,
+        "stderr": 0.012639407111926505,
+        "examples": 1172
+      }
+    ],
+    "task_specific_outputs": [],
+    "test_set_status": "development (frozen validation) set only"
+  },
+  "timing": {
+    "definition": "metrics.jsonl wall clock from the start event",
+    "process_to_target_seconds": null,
+    "training_start_to_target_seconds": 58732,
+    "compile_cache_policy": null,
+    "segments_and_interruptions": [
+      "one uninterrupted 17.1 h run (61,556 s from start to completion)"
+    ],
+    "preprocessing_seconds": null,
+    "peak_allocated_gib": 13.9,
+    "peak_reserved_gib": null
+  },
+  "environment": {
+    "gpu_model_and_uuid": "NVIDIA RTX 3090 24 GB (see final_3b_env/gpu.csv)",
+    "gpu_power_clock_policy": null,
+    "driver_cuda_pytorch": "PyTorch 2.8.0+cu128 (see final_3b_env/nvidia-smi.txt)",
+    "package_versions_file": "team/experiments/03_final_3b/results/final_3b_env/pip-freeze.txt",
+    "cpu_ram_storage": "see final_3b_env/lscpu.txt and free.txt",
+    "compile_and_thread_settings": null
+  },
+  "correctness_checks": [
+    "tests/test_looped_model.py: exact parameter counts, causal masking across passes, optimizer coverage, gradient-checkpointing equivalence, KV cache, checkpoint round-trip",
+    "K=1 bit-for-bit equal to the original model; resume bit-identical",
+    "scripts/check_starter.py",
+    "baseline re-scored on the same machine: 3.0082439556717873"
+  ],
+  "limitations": [
+    "single seed at 3B: preliminary",
+    "not compute-matched: 1.62x training time",
+    "naive vs conditioned ablation only at pilot scale",
+    "zero-shot benchmarks within noise"
+  ]
+}

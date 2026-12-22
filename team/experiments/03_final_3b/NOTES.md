@@ -5,7 +5,7 @@ Questa cartella contiene tutto quello che serve per la **run finale** del proget
 - modello **Looped MiniPLE K=2 naive**;
 - confronto con la baseline 3B fornita dal prof.
 
-Le istruzioni passo passo per chi lancia la run sono in [`ISTRUZIONI_RUN.md`](ISTRUZIONI_RUN.md).
+Le istruzioni passo passo per chi lancia la run sono in [`RUN.md`](RUN.md).
 
 > **Stato (06/12/2026):** script pronto e controllato due volte. Il codice di training è **identico** a quello che ha già girato su GPU nel round 2 (commit `0c6ac5b`). Il launcher è stato provato a secco: interruzione prima e dopo il primo checkpoint, ripresa e valutazione finale. Un training vero del K=2 naive è stato eseguito su CPU: pochi step, ripresa da un checkpoint e valutazione con lo stimatore ufficiale. La run 3B vera **non è ancora partita**.
 
@@ -29,7 +29,7 @@ Coda      blocchi 14–17  x1    = 26 layer "virtuali" invece di 18
   - schedule WSD, curriculum dei dati, sampled softmax → full softmax;
   - stessi dati scaricati (gli hash vengono controllati).
 
-**Perché naive e non la versione con step conditioning.** Lo dicono i risultati del pilot round 2 ([`../versione_29-11_con_k3/results_round2/README.md`](../versione_29-11_con_k3/results_round2/README.md)):
+**Perché naive e non la versione con step conditioning.** Lo dicono i risultati del pilot round 2 ([`../01_pilots/results/README.md`](../01_pilots/results/README.md)):
 
 | Pilot (164M token, seed 1337) | CE finale | Δ vs control |
 |---|---:|---:|
@@ -50,9 +50,9 @@ Coda      blocchi 14–17  x1    = 26 layer "virtuali" invece di 18
 | File | Modifica |
 |---|---|
 | `scripts/run_3b_experiment.sh` | Ora il candidato di default è **K=2 naive** (`CANDIDATE=naive`, run `runs/looped_naive_3b`). Prima era la versione con step conditioning. Si può ancora scegliere `CANDIDATE=cond`, e `RUN_ABLATION_3B=1` allena anche l'altra variante (altre ~19 ore). Le novità sono elencate sotto. |
-| `team/run_finale_3B_K2_naive/` | Questa cartella: README e istruzioni. |
+| `team/experiments/03_final_3b/` | Questa cartella: README e istruzioni. |
 | `templates/PROPOSAL.md` | Annotato il cambio di piano (candidato naive) e aggiornato il ledger con i risultati del round 2, come chiede `docs/DELIVERABLES.md`. |
-| `team/README.md`, `team/CHANGES_VS_PROFESSOR.md`, `README.md` | Link alla run finale e stato aggiornato. |
+| `team/README.md`, `team/docs/CHANGES_VS_PROFESSOR.md`, `README.md` | Link alla run finale e stato aggiornato. |
 
 Le novità di `run_3b_experiment.sh`, alla fine del training:
 1. **valuta il modello finale** con lo stimatore ufficiale del prof (`scripts/evaluate_loss.py`, batch 20, come la baseline). Lo fa anche con `target_checkpoint.pt`, se il modello ha raggiunto la CE del prof prima della fine (utile per la Track B);
@@ -75,7 +75,7 @@ Le novità di `run_3b_experiment.sh`, alla fine del training:
 | Costo | ~7 $ a 0,30 $/h |
 | VRAM | ~14 GiB di picco (dal pilot), su 24 |
 | Disco | Dati ~6 GB (~12 GB durante il download) + checkpoint ~8 GB + baseline 1,4 GB: bastano **80 GB** |
-| Interruzioni | Un checkpoint `latest.pt` ogni 1.000 step (~1 ora e 10 minuti). Se la run si interrompe, rilanciando lo stesso comando **riparte da lì**. Se si ferma prima del primo checkpoint, riparte da capo da sola. Se la GPU della macchina si scollega, la cartella della run si può copiare su una nuova macchina e riprendere: vedi `ISTRUZIONI_RUN.md`, sezione 7. |
+| Interruzioni | Un checkpoint `latest.pt` ogni 1.000 step (~1 ora e 10 minuti). Se la run si interrompe, rilanciando lo stesso comando **riparte da lì**. Se si ferma prima del primo checkpoint, riparte da capo da sola. Se la GPU della macchina si scollega, la cartella della run si può copiare su una nuova macchina e riprendere: vedi `RUN.md`, sezione 7. |
 
 **Il numero che conta** è la CE in `runs/looped_naive_3b/validation_final.json`. Va confrontato con:
 - la CE della baseline del prof valutata sulla stessa macchina (`runs/reference_3b_validation.json`);
@@ -98,4 +98,4 @@ Dopo la run avremo:
 
 Restano da fare per il report:
 - l'**ablation sul 3B** (cond vs naive) solo se avanza budget GPU. Altrimenti si usa quella del pilot, dichiarandola come evidenza preliminare;
-- il benchmark opzionale `scripts/evaluate.py` (HellaSwag, PIQA, ARC), promesso nella proposta. Le istruzioni sono in fondo a [`ISTRUZIONI_RUN.md`](ISTRUZIONI_RUN.md).
+- il benchmark opzionale `scripts/evaluate.py` (HellaSwag, PIQA, ARC), promesso nella proposta. Le istruzioni sono in fondo a [`RUN.md`](RUN.md).

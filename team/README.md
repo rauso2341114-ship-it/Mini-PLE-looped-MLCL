@@ -1,40 +1,70 @@
-# Team folder: Looped MiniPLE (Track A)
+# Looped MiniPLE: team folder (Track A)
 
-This folder holds only our own material. Everything outside `team/` is the professor's code layout, plus the code changes listed in [CHANGES_VS_PROFESSOR.md](CHANGES_VS_PROFESSOR.md).
+**Result:** running the middle layers twice lowered the validation loss from **3.0082 to 2.9881 (−0.0202)** with the **same 146,496,016 parameters** and the **same 3B training tokens**. The cost was **1.62×** the training time. The 3B run used a single seed, so the result is preliminary.
+
+Everything outside `team/` is the professor's MiniPLE v1.1.0 plus the code changes listed in [docs/CHANGES_VS_PROFESSOR.md](docs/CHANGES_VS_PROFESSOR.md).
+
+## Where things are
+
+```
+team/
+├── README.md            this page
+├── report/              final report (draft) and result.json
+├── slides/              final presentation (.pptx with speaker notes, .pdf)
+├── docs/                project guide and the list of changes from the professor's code
+└── experiments/         one folder per experiment, in the order we ran them
+    ├── 01_pilots/       1,000-step pilots: K=2 vs control, 2 seeds, naive ablation, K=3
+    ├── 02_bigram/       hashed-bigram idea: pilot stopped at step 500, dropped
+    └── 03_final_3b/     final 3B-token run of K=2 naive, with the evaluation
+```
+
+Each experiment folder has the same layout:
 
 | File | What it is |
 |---|---|
-| [GUIDE_360.md](GUIDE_360.md) | The whole project explained: topic, rules, code, the looping idea, a critical review and the roadmap |
-| [RUN_ON_GPU.md](RUN_ON_GPU.md) | Step-by-step instructions for the round-2 pilot on an RTX 3090 |
-| [CHANGES_VS_PROFESSOR.md](CHANGES_VS_PROFESSOR.md) | Every file we touched, who changed it, and the verified parameter counts |
-| **[run_finale_3B_K2_naive/README.md](run_finale_3B_K2_naive/README.md)** | **Final 3B run (in Italian): K=2 naive candidate, why it was chosen, what the launcher does** |
-| **[run_finale_3B_K2_naive/ISTRUZIONI_RUN.md](run_finale_3B_K2_naive/ISTRUZIONI_RUN.md)** | **Step-by-step instructions (in Italian) for the final 3B run on an RTX 3090** |
-| [versione_29-11_con_k3/README.md](versione_29-11_con_k3/README.md) | 29/11 version (in Italian): the idea, the round-2 pilot with K=3, differences from Lorenzo's version, and the 3 Windows-only test errors |
-| [versione_29-11_con_k3/results_round2/README.md](versione_29-11_con_k3/results_round2/README.md) | Main results of the Round-2 GPU pilot, with Lorenzo's complete analysis in ANALYSIS.md next to it (6/6 runs, seed noise, ablation, K=3 dose-response, 3B recommendation) |
-| [../templates/PROPOSAL.md](../templates/PROPOSAL.md) | Experiment proposal and ledger |
+| `README.md` | Short summary in English: question, result, decision |
+| `RUN.md` | Step-by-step instructions to run it on an RTX 3090 |
+| `NOTES.md` | Detailed working notes (in Italian) |
+| `results/` | Raw logs, `metrics.jsonl`, plots, evaluations and environment |
 
-## Branches and how we work
+## Experiments at a glance
+
+| # | Experiment | Tokens | Outcome | Decision |
+|---|---|---:|---|---|
+| 01 | [Pilots](experiments/01_pilots/README.md) | 164M each | Looping beat the control on both seeds (−0.0126, −0.0092; seed noise 0.0010). Naive ≈ conditioned. K=3 only 0.0023 better and 22% slower | Final candidate: **K=2 naive** |
+| 02 | [Bigram](experiments/02_bigram/README.md) | 82M (stopped) | Slightly behind K=2 naive at steps 250 and 500; GPU host lost after step 500 | Dropped |
+| 03 | [Final 3B run](experiments/03_final_3b/README.md) | 3.0B | CE 2.9881 vs 3.0082, ahead at 74/74 evaluations; Track B target 4.4% earlier; benchmarks within noise | Main result |
+
+## Other documents
+
+| Document | What it is |
+|---|---|
+| [report/REPORT.md](report/REPORT.md) | Final report (draft), following `templates/REPORT.md` |
+| [report/result.json](report/result.json) | Result metadata, following `templates/result.json` |
+| [slides/Final_Presentation.pdf](slides/Final_Presentation.pdf) | Final presentation (18 slides); [.pptx](slides/Final_Presentation.pptx) with speaker notes |
+| [../templates/PROPOSAL.md](../templates/PROPOSAL.md) | Experiment proposal, plan change and full experiment ledger |
+| [docs/GUIDE_360.md](docs/GUIDE_360.md) | The whole project explained: rules, code, the looping idea, a critical review |
+| [docs/CHANGES_VS_PROFESSOR.md](docs/CHANGES_VS_PROFESSOR.md) | Every file we touched and the verified parameter counts |
+
+## Branches
 
 ```
 professor-v1.1.0   the professor's code, never touched
       |
-     main          stable: tested code + results we trust; changes arrive only by merging dev
+     main          stable: what we submit; changes arrive only from dev
       |
-     dev           everyday work: all new commits (code, docs, results) go here first
+     dev           everyday work: all new commits go here first
       |
-  exp/<name>       one branch per NEW model idea that needs code changes (e.g. exp/residual-scales)
+  exp/<name>       one branch per idea that needs new code (e.g. exp/loop-bigram)
 ```
 
-- **Daily work**: `git checkout dev && git pull`, then commit and `git push`.
-- **New model idea with new code**: `git checkout dev && git checkout -b exp/<name>`. Pilot it there. If it's worth keeping, open a pull request `exp/<name>` → `dev`.
-- **Promote to stable**: open a pull request `dev` → `main` once the checks pass (`python3 scripts/check_starter.py` and `python -m unittest discover -s tests`).
-- **Variants that are only settings don't need a branch.** That covers K=1 / K=2 / K=3, with or without step conditioning, and the seed. They are environment variables of the same code (`LOOP_REPEATS`, `LOOP_STEP_CONDITIONING`, `SEED`), so each one is a different `runs/<name>/` folder, not a branch.
-- **Results**: commit logs, metrics and plots inside the matching version folder, e.g. `team/versione_29-11_con_k3/results_round2/`, on `dev`. Never commit `.pt` checkpoints or `data/`.
+- **Daily work:** `git checkout dev && git pull`, then commit and `git push`. When dev is ready, bring main up to it so the two stay identical.
+- **Variants that are only settings don't need a branch:** K, step conditioning and seed are environment variables of the same code (`LOOP_REPEATS`, `LOOP_STEP_CONDITIONING`, `SEED`).
+- **Results** go in the `results/` folder of their experiment: logs, metrics and plots only. Never commit `.pt` checkpoints or `data/`.
+- The bigram code stays on `exp/loop-bigram`. Only its documents are copied into `experiments/02_bigram/`.
 
-**Status (30 Nov 2026)**
-- Round-1 pilot, 1 seed: control 3.770203 vs looped K=2 3.756036 (−0.0142).
-- Round-2 pilot (6/6 runs completed on RTX 3090): control seed noise 0.0010; K=2 cond −0.0126 (seed 1337) / −0.0092 (seed 1338); K=2 naive ablation −0.0130 (0 extra params); K=3 cond −0.0149. Full analysis in [`versione_29-11_con_k3/results_round2/ANALYSIS.md`](versione_29-11_con_k3/results_round2/ANALYSIS.md).
-- 6 Dec 2026: **final 3B run ready**. `scripts/run_3b_experiment.sh` now trains `K=2 naive` by default (`146,496,016` params, ~22 h on 1× RTX 3090), then scores it and the supplied baseline with the frozen evaluator. Instructions: [`run_finale_3B_K2_naive/ISTRUZIONI_RUN.md`](run_finale_3B_K2_naive/ISTRUZIONI_RUN.md).
-- The hashed-bigram idea was set aside. Its code stays on branch `exp/loop-bigram`, is not in `dev`, and is not part of the final run.
+## Model checkpoint
 
-Results go in the version folder they belong to (logs and metrics only; never `.pt` files or data).
+The final checkpoint `final_l3_mix.pt` (~1.4 GB) is not in Git. Its SHA256 is
+`4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27`
+(all hashes: [experiments/03_final_3b/results/looped_naive_3b/checkpoints.sha256](experiments/03_final_3b/results/looped_naive_3b/checkpoints.sha256)). It goes to the course artifact storage.

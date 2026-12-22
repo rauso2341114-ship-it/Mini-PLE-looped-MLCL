@@ -1,8 +1,12 @@
-> **Team project: Looped MiniPLE (Track A).** This repo is the professor's MiniPLE v1.1.0 plus our looped-transformer experiment.
-> - Start here: [`team/README.md`](team/README.md), which covers the overview, branches and status.
-> - What we changed: [`team/CHANGES_VS_PROFESSOR.md`](team/CHANGES_VS_PROFESSOR.md), or compare [`professor-v1.1.0...main`](../../compare/professor-v1.1.0...main).
-> - Running the pilot on a GPU: [`team/RUN_ON_GPU.md`](team/RUN_ON_GPU.md).
-> - **Final 3B run (K=2 naive):** [`team/run_finale_3B_K2_naive/ISTRUZIONI_RUN.md`](team/run_finale_3B_K2_naive/ISTRUZIONI_RUN.md).
+> **Team MLCL · Looped MiniPLE (Track A).** Matteo Angeloro, Lorenzo Maria Amoruso, Carmine Rauso, Lorenzo Valenti · Sapienza Università di Roma
+>
+> **Result:** running layers 6–13 twice gives a validation CE of **2.9881 vs 3.0082** for the professor's baseline (**−0.0202**), with the **same 146,496,016 parameters** and the **same 3B tokens**, at **1.62×** the training time. Single seed at 3B, so preliminary.
+>
+> - **Start here:** [`team/README.md`](team/README.md): structure, experiments, branches.
+> - **Report (draft):** [`team/report/REPORT.md`](team/report/REPORT.md) · **Slides:** [`team/slides/Final_Presentation.pdf`](team/slides/Final_Presentation.pdf)
+> - **Experiments:** [01 pilots](team/experiments/01_pilots/README.md) · [02 bigram](team/experiments/02_bigram/README.md) · [03 final 3B run](team/experiments/03_final_3b/README.md)
+> - **Reproduce the final run:** `bash scripts/run_3b_experiment.sh` ([instructions](team/experiments/03_final_3b/RUN.md))
+> - **What we changed:** [`team/docs/CHANGES_VS_PROFESSOR.md`](team/docs/CHANGES_VS_PROFESSOR.md), or compare [`professor-v1.1.0...main`](../../compare/professor-v1.1.0...main).
 >
 > Everything below is the professor's original README.
 
