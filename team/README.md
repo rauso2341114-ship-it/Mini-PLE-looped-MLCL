@@ -10,7 +10,7 @@ Everything outside `team/` is the professor's MiniPLE v1.1.0 plus the code chang
 team/
 ├── README.md            this page
 ├── report/              final report (draft) and result.json
-├── slides/              final presentation (.pptx with speaker notes, .pdf)
+├── slides/              final presentation (PDF)
 ├── docs/                project guide and the list of changes from the professor's code
 └── experiments/         one folder per experiment, in the order we ran them
     ├── 01_pilots/       1,000-step pilots: K=2 vs control, 2 seeds, naive ablation, K=3
@@ -39,7 +39,7 @@ Each experiment folder has the same layout:
 |---|---|
 | [report/REPORT.md](report/REPORT.md) | Final report (draft), following `templates/REPORT.md` |
 | [report/result.json](report/result.json) | Result metadata, following `templates/result.json` |
-| [slides/Final_Presentation.pdf](slides/Final_Presentation.pdf) | Final presentation (18 slides); [.pptx](slides/Final_Presentation.pptx) with speaker notes |
+| [slides/MLCL presentation FDS.pdf](slides/MLCL%20presentation%20FDS.pdf) | Final presentation (18 slides) |
 | [../templates/PROPOSAL.md](../templates/PROPOSAL.md) | Experiment proposal, plan change and full experiment ledger |
 | [docs/GUIDE_360.md](docs/GUIDE_360.md) | The whole project explained: rules, code, the looping idea, a critical review |
 | [docs/CHANGES_VS_PROFESSOR.md](docs/CHANGES_VS_PROFESSOR.md) | Every file we touched and the verified parameter counts |
