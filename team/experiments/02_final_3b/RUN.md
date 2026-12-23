@@ -16,8 +16,8 @@ Il codice è sul branch **`main`**.
 ## 2. Clonare e installare
 
 ```bash
-git clone https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL-backup.git
-cd Mini-PLE-looped-MLCL-backup
+git clone https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL.git
+cd Mini-PLE-looped-MLCL
 git log -1 --oneline                      # annotare il commit: va nel report
 bash scripts/install.sh
 source .venv/bin/activate
