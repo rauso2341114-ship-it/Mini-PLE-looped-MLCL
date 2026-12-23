@@ -1,6 +1,6 @@
 # What we changed vs the professor's code
 
-**Base:** `spindro/miniple-challenge` v1.1.0 (`99aa2da`), kept untouched on the branch **`professor-v1.1.0`**.
+**Base:** `spindro/miniple-challenge` v1.1.0 (`99aa2da`), kept untouched as the tag **`professor-v1.1.0`**.
 To see every changed line, use the GitHub Compare view: `professor-v1.1.0...main`.
 
 The professor's files stay in their original places because the code depends on those paths: `scripts/train.sh`, the tests, `check_starter.py` and the `from model import ...` imports. Our own material lives only in `team/`.

@@ -23,7 +23,7 @@ Team MLCL: Matteo Angeloro, Lorenzo Maria Amoruso, Carmine Rauso, Lorenzo Valent
 
 **Held fixed:** corpus bytes, tokenizer, validation file, seed 1337, effective batch 163,840 tokens (20 × 2,048 × 4), MuonAdamW (Muon 8e-4, AdamW 6e-4, weight decay 0.1), the WSD schedule (warmup 62 steps, stable until step 12,817, linear cooldown to step 18,310), the three-stage data curriculum, the sampled-softmax schedule, and all block dimensions.
 
-**Parameter inventory:** 146,496,016 total = trainable = active per token, 0 auxiliary, identical to the control. Variants tested in pilots: step-conditioned K=2 147,168,336; step-conditioned K=3 147,840,656; K=2 naive + bigram 159,160,848. All are within the allowed 131.8M–161.1M range.
+**Parameter inventory:** 146,496,016 total = trainable = active per token, 0 auxiliary, identical to the control. Variants tested in pilots: step-conditioned K=2 147,168,336; step-conditioned K=3 147,840,656. Both are within the allowed 131.8M–161.1M range.
 
 **Evaluation:** full-vocabulary next-token CE in nats on the first 128 × 2,048 = 262,144 targets of the frozen `val_l2.bin`, with `scripts/evaluate_loss.py` (batch size 20). Scheduled validation every 250 steps. Zero-shot HellaSwag (acc_norm), PIQA (acc), ARC-Easy (acc) and ARC-Challenge (acc_norm) on the full test sets with `scripts/evaluate.py`.
 
@@ -34,7 +34,7 @@ bash scripts/install.sh
 bash scripts/run_3b_experiment.sh      # CANDIDATE=naive is the default
 ```
 
-The launcher downloads and checks the data, trains `runs/looped_naive_3b`, scores the final and target checkpoints, downloads and re-scores the supplied baseline, saves checkpoint hashes and the environment, and packs the results without `.pt` files. Step-by-step instructions: `team/experiments/03_final_3b/RUN.md`.
+The launcher downloads and checks the data, trains `runs/looped_naive_3b`, scores the final and target checkpoints, downloads and re-scores the supplied baseline, saves checkpoint hashes and the environment, and packs the results without `.pt` files. Step-by-step instructions: `team/experiments/02_final_3b/RUN.md`.
 
 - **Source:** commit `f427643` (recorded in `results/final_3b_env/git-head.txt`).
 - **Environment:** 1× RTX 3090 24 GB, PyTorch 2.8.0 + CUDA 12.8, bf16, FlashAttention-2, Liger CE. Package list in `results/final_3b_env/pip-freeze.txt`.
@@ -78,7 +78,7 @@ The launcher downloads and checks the data, trains `runs/looped_naive_3b`, score
 | ARC-Easy | acc | 54.63% | 54.38% | −0.25 pts | 1.02 |
 | ARC-Challenge | acc_norm | 26.37% | 24.91% | −1.45 pts | 1.26 |
 
-Plots: `team/experiments/03_final_3b/results/comparison_3b.png` (validation CE vs tokens, both models) and `results/looped_naive_3b/losses.png`. The underlying data is in the `metrics.jsonl` files.
+Plots: `team/experiments/02_final_3b/results/comparison_3b.png` (validation CE vs tokens, both models) and `results/looped_naive_3b/losses.png`. The underlying data is in the `metrics.jsonl` files.
 
 ## Interpretation
 
@@ -88,10 +88,9 @@ Plots: `team/experiments/03_final_3b/results/comparison_3b.png` (validation CE v
 - **Benchmarks:** every difference is within about 1.5 standard errors. A −0.02 loss gain is too small to move these scores at 146M parameters, and ARC-Challenge is near chance (25% with four choices).
 - **Failures:**
   - K=3 gained only 0.0023 more than K=2, at 22% lower throughput.
-  - The hashed-bigram extension was slightly behind K=2 naive at steps 250 and 500 (+0.0035, +0.0039). Its pilot stopped when the GPU host disconnected, and the idea was dropped.
+  - A hashed-bigram extension (159,160,848 parameters) hit `torch.compile`'s cache limit in Muon (fixed by raising the limit). Its pilot then stopped after step 500, when the GPU host disconnected; it was slightly behind K=2 naive at that point (+0.0039), so we dropped it.
   - Problems we hit along the way:
     - the first K=2 pilot ran out of memory, fixed with gradient checkpointing;
-    - the bigram's extra matrix shape hit `torch.compile`'s cache limit in Muon, fixed by raising the limit;
     - a launcher crash before step 1,000 could not restart, fixed with restart logic and a lock.
 
 ## Cost and limitations
@@ -116,8 +115,8 @@ Plots: `team/experiments/03_final_3b/results/comparison_3b.png` (validation CE v
 |---|---|
 | Final checkpoint `final_l3_mix.pt` | Course artifact storage; SHA256 `4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27` |
 | Target checkpoint `target_checkpoint.pt` (step 17,500) | SHA256 `5873d40c76194ef745f63e96d59feecf8d2138abfab260ad3c76ed823cd20d04` |
-| Metrics, logs, evaluations, environment | `team/experiments/03_final_3b/results/` |
-| Pilot evidence | `team/experiments/01_pilots/results/`, `team/experiments/02_bigram/PILOT_REPORT.md` |
+| Metrics, logs, evaluations, environment | `team/experiments/02_final_3b/results/` |
+| Pilot evidence | `team/experiments/01_pilots/results/` |
 | Experiment ledger | `templates/PROPOSAL.md` |
 | Result metadata | `team/report/result.json` |
 | Slides | `team/slides/` |
@@ -133,4 +132,4 @@ Plots: `team/experiments/03_final_3b/results/comparison_3b.png` (validation CE v
 7. N. Saunshi et al. (2025). *Reasoning with Latent Thoughts: On the Power of Looped Transformers.* ICLR 2025, arXiv:2502.17416
 8. S. Bae et al. (2024). *Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA.* arXiv:2410.20672
 
-Code: the professor's MiniPLE v1.1.0 (branch `professor-v1.1.0`) and our changes, listed in `team/docs/CHANGES_VS_PROFESSOR.md`.
+Code: the professor's MiniPLE v1.1.0 (tag `professor-v1.1.0`) and our changes, listed in `team/docs/CHANGES_VS_PROFESSOR.md`.

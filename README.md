@@ -4,8 +4,8 @@
 >
 > - **Start here:** [`team/README.md`](team/README.md): structure, experiments, branches.
 > - **Report (draft):** [`team/report/REPORT.md`](team/report/REPORT.md) · **Slides:** [`team/slides/Final_Presentation.pdf`](team/slides/Final_Presentation.pdf)
-> - **Experiments:** [01 pilots](team/experiments/01_pilots/README.md) · [02 bigram](team/experiments/02_bigram/README.md) · [03 final 3B run](team/experiments/03_final_3b/README.md)
-> - **Reproduce the final run:** `bash scripts/run_3b_experiment.sh` ([instructions](team/experiments/03_final_3b/RUN.md))
+> - **Experiments:** [01 pilots](team/experiments/01_pilots/README.md) · [02 final 3B run](team/experiments/02_final_3b/README.md)
+> - **Reproduce the final run:** `bash scripts/run_3b_experiment.sh` ([instructions](team/experiments/02_final_3b/RUN.md))
 > - **What we changed:** [`team/docs/CHANGES_VS_PROFESSOR.md`](team/docs/CHANGES_VS_PROFESSOR.md), or compare [`professor-v1.1.0...main`](../../compare/professor-v1.1.0...main).
 >
 > Everything below is the professor's original README.

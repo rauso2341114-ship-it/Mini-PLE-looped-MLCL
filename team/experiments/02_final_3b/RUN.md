@@ -2,7 +2,7 @@
 
 Una sola run lunga, circa **22 ore** su 1× RTX 3090, per circa **7 $**. Il perché della scelta è spiegato in [`README.md`](README.md).
 
-Il codice è sul branch **`dev`**.
+Il codice è sul branch **`main`**.
 
 ---
 
@@ -16,8 +16,8 @@ Il codice è sul branch **`dev`**.
 ## 2. Clonare e installare
 
 ```bash
-git clone -b dev https://github.com/rauso2341114-ship-it/Mini-PLE-challenge-MLCM.git
-cd Mini-PLE-challenge-MLCM
+git clone https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL-backup.git
+cd Mini-PLE-looped-MLCL-backup
 git log -1 --oneline                      # annotare il commit: va nel report
 bash scripts/install.sh
 source .venv/bin/activate
@@ -148,15 +148,15 @@ CUDA_VISIBLE_DEVICES=0 python scripts/evaluate.py \
    - **il modello** `runs/looped_naive_3b/final_l3_mix.pt` (~1,4 GB), più `target_checkpoint.pt` se esiste, e `checkpoints.sha256`.
 
    Il modello va consegnato, ma **non su GitHub**: va caricato su Google Drive o nello spazio indicato dal corso.
-2. **Caricare i risultati nella repo**, sul branch `dev`:
+2. **Caricare i risultati nella repo**, sul branch `main`:
    ```bash
-   mkdir -p team/experiments/03_final_3b/results
-   tar -xzf final_3b_results_*.tar.gz -C team/experiments/03_final_3b/results --strip-components=1
-   cp final_3b_console.log team/experiments/03_final_3b/results/
-   [ -f runs/looped_naive_3b/evaluation.json ] && cp runs/looped_naive_3b/evaluation.json team/experiments/03_final_3b/results/looped_naive_3b/
-   git add team/experiments/03_final_3b/results
+   mkdir -p team/experiments/02_final_3b/results
+   tar -xzf final_3b_results_*.tar.gz -C team/experiments/02_final_3b/results --strip-components=1
+   cp final_3b_console.log team/experiments/02_final_3b/results/
+   [ -f runs/looped_naive_3b/evaluation.json ] && cp runs/looped_naive_3b/evaluation.json team/experiments/02_final_3b/results/looped_naive_3b/
+   git add team/experiments/02_final_3b/results
    git commit -m "Final 3B run results: K=2 naive"
-   git push origin dev
+   git push origin main
    ```
    **Mai fare il commit di file `.pt` o della cartella `data/`.**
 3. Solo dopo: **Destroy** dell'istanza. Stop non basta, perché il disco continua a costare.

@@ -52,8 +52,8 @@ Total: about 7–8 GPU-hours (~$2.5–3 at $0.30/h). Two env vars trim the plan:
    - **at least 80 GB container disk** (each run writes up to ~4 GB of `.pt` files).
 2. **Clone and install:**
    ```bash
-   git clone https://github.com/rauso2341114-ship-it/Mini-PLE-challenge-MLCM.git
-   cd Mini-PLE-challenge-MLCM
+   git clone https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL-backup.git
+   cd Mini-PLE-looped-MLCL-backup
    bash scripts/install.sh            # includes Lorenzo's CUDA-13 Triton fix
    source .venv/bin/activate
    python3 scripts/check_starter.py

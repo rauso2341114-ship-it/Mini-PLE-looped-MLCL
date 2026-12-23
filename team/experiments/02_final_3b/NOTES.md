@@ -41,8 +41,6 @@ Coda      blocchi 14–17  x1    = 26 layer "virtuali" invece di 18
 - Naive e cond sono **indistinguibili** (differenza 0,0004). Il naive è più semplice e ha **esattamente** gli stessi parametri della control, quindi il confronto è più pulito: **l'unica modifica è la profondità di calcolo**.
 - K=3 guadagna poco in più (0,0023, cioè quanto il rumore tra seed) e costerebbe circa 5 ore in più. Non conviene.
 
-**L'idea del bigramma è stata messa da parte.** Il codice resta sul branch `exp/loop-bigram`, ma non entra nella run finale e non è nel branch `dev`.
-
 ---
 
 ## 2. Cosa è cambiato nella repo (06/12/2026)
@@ -50,7 +48,7 @@ Coda      blocchi 14–17  x1    = 26 layer "virtuali" invece di 18
 | File | Modifica |
 |---|---|
 | `scripts/run_3b_experiment.sh` | Ora il candidato di default è **K=2 naive** (`CANDIDATE=naive`, run `runs/looped_naive_3b`). Prima era la versione con step conditioning. Si può ancora scegliere `CANDIDATE=cond`, e `RUN_ABLATION_3B=1` allena anche l'altra variante (altre ~19 ore). Le novità sono elencate sotto. |
-| `team/experiments/03_final_3b/` | Questa cartella: README e istruzioni. |
+| `team/experiments/02_final_3b/` | Questa cartella: README e istruzioni. |
 | `templates/PROPOSAL.md` | Annotato il cambio di piano (candidato naive) e aggiornato il ledger con i risultati del round 2, come chiede `docs/DELIVERABLES.md`. |
 | `team/README.md`, `team/docs/CHANGES_VS_PROFESSOR.md`, `README.md` | Link alla run finale e stato aggiornato. |
 
