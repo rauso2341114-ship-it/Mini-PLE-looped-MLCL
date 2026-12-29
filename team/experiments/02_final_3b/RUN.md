@@ -96,7 +96,7 @@ Se lo script risponde `A training job is still running`, la run **è ancora atti
 
 1. **Non fare Destroy.** Copiare la cartella della run sul proprio PC: Vast mostra il comando `scp`/ssh nella scheda dell'istanza. Per esempio:
    ```bash
-   scp -P <porta> -r root@<ip>:Mini-PLE-challenge-MLCM/runs/looped_naive_3b ./looped_naive_3b
+   scp -P <porta> -r root@<ip>:Mini-PLE-looped-MLCL/runs/looped_naive_3b ./looped_naive_3b
    ```
    Il percorso va adattato: sulla macchina, `pwd` dentro la cartella della repo mostra dove si trova. Il file indispensabile è `latest.pt` (~1,5 GB); servono anche `metrics.jsonl` e `train.log`.
 2. Noleggiare una nuova macchina e rifare i passi 2 e 3 (clone, installazione, download dei dati). Poi ricaricare la cartella in `runs/looped_naive_3b/`.

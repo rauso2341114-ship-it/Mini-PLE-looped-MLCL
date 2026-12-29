@@ -51,7 +51,7 @@
 |---|---|---:|---:|---:|---|---|
 | pilot_control | Unchanged `K = 1` baseline pilot (1,000 steps) | 1337 | 163,840,000 | 0.72h (43.1m) | **Completed** (`Val CE = 3.770203`, `PPL = 43.389`, `79,467 tok/s`) | Matched pilot baseline established on RTX 3090 |
 | pilot_looped_cond | Step-conditioned `K = 2` on blocks 6–13 (1,000 steps) | 1337 | 163,840,000 | 1.03h (61.7m) | **Completed** (`Val CE = 3.756036`, **`Δ = -0.0142`**, `PPL = 42.778`, `53,038 tok/s`, peak `22.77 GiB`) | Confirmed lower CE at 164M tokens; enable `--grad-checkpointing` by default for `K > 1` |
-| pilot_looped_naive | Unconditioned `K = 2` ablation pilot (1,000 steps) | 1337 | 163,840,000 | TBD | OOM at step 2 without full grad checkpointing (`23.55 GiB`); fixed via automatic `--grad-checkpointing` for `K > 1` | Re-run when convenient or alongside 3B session |
+| pilot_looped_naive | Unconditioned `K = 2` ablation pilot (1,000 steps) | 1337 | 327,680 (2 steps) | ≈0h (OOM at step 2) | OOM at step 2 without full grad checkpointing (`23.55 GiB`); fixed via automatic `--grad-checkpointing` for `K > 1` | Re-run in round 2 with checkpointing (row below) |
 | round2: pilot_control / _s1338 | Unchanged `K = 1`, two seeds (1,000 steps each) | 1337 / 1338 | 163,840,000 each | 0.72h + 0.61h | **Completed**: `3.770014` / `3.768988` (seed noise `0.0010`) | Control reproduced round 1 |
 | round2: pilot_looped_cond / _s1338 | Step-conditioned `K = 2`, two seeds | 1337 / 1338 | 163,840,000 each | 1.23h + 1.08h | **Completed**: `3.757443` (`-0.0126`) / `3.759758` (`-0.0092`) | Loop effect on both seeds |
 | round2: pilot_looped_naive | Naive `K = 2` ablation | 1337 | 163,840,000 | 1.21h | **Completed**: `3.757023` (`-0.0130`), peak 14 GiB | Naive ≈ cond: **naive becomes the 3B candidate** |

@@ -38,6 +38,23 @@ bash scripts/run_3b_experiment.sh      # CANDIDATE=naive is the default
 
 The launcher downloads and checks the data, trains `runs/looped_naive_3b`, scores the final and target checkpoints, downloads and re-scores the supplied baseline, saves checkpoint hashes and the environment, and packs the results without `.pt` files. Step-by-step instructions: `team/experiments/02_final_3b/RUN.md`.
 
+**Loading and using the checkpoint.** Download `final_l3_mix.pt` from the course artifact storage into `runs/looped_naive_3b/` and check it with `sha256sum runs/looped_naive_3b/final_l3_mix.pt` (expected `4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27`). The checkpoint stores its own `model_config` (including the loop settings), so the standard scripts load it with no extra flags:
+
+```bash
+# Frozen validation loss (expected 2.9880669489502907)
+python scripts/evaluate_loss.py --checkpoint runs/looped_naive_3b/final_l3_mix.pt \
+  --data-dir baselines/validation --batch-size 20 --out validation_final.json
+# Zero-shot benchmarks (full sets, no --limit)
+python -m pip install -r requirements-eval.txt
+python scripts/evaluate.py --checkpoint runs/looped_naive_3b/final_l3_mix.pt \
+  --data-dir baselines/validation --batch-size 8 --out evaluation.json
+# Text generation with the KV cache (fixed seed 1337; greedy with --temperature 0)
+python scripts/generate.py --checkpoint runs/looped_naive_3b/final_l3_mix.pt \
+  --data-dir baselines/validation --prompt "The capital of Italy is" --temperature 0 --max-new-tokens 64
+```
+
+In Python: `state = torch.load(path, map_location="cpu", weights_only=False)`, `cfg = MiniPLEConfig.from_checkpoint(state["model_config"])`, `model = MiniPLE(cfg)`, `model.load_state_dict(state["model"], strict=True)` (as in `scripts/evaluate_loss.py`).
+
 - **Source:** commit `f427643` (recorded in `results/final_3b_env/git-head.txt`).
 - **Environment:** 1× RTX 3090 24 GB, PyTorch 2.8.0 + CUDA 12.8, bf16, FlashAttention-2, Liger CE. Package list in `results/final_3b_env/pip-freeze.txt`.
 - **Data:** tokenizer SHA256 `78025606…2104272`, validation SHA256 `cd9b0e5c…eb604e81a8`.
@@ -84,7 +101,7 @@ Full test sets, 15,428 examples, no `--limit`. The ± is the standard error of t
 | ARC-Easy | acc | 54.63% | 54.38% | −0.25 ± 1.44 pts |
 | ARC-Challenge | acc_norm | 26.37% | 24.91% | −1.45 ± 1.77 pts |
 
-Plots: `team/experiments/02_final_3b/results/comparison_3b.png` (validation CE vs tokens, both models) and `results/looped_naive_3b/losses.png`. The underlying data is in the `metrics.jsonl` files.
+Plots: `team/experiments/02_final_3b/results/validation_ce_vs_tokens.png` (validation CE vs consumed tokens for both models, with the target, the WSD schedule and the data boundaries marked; data in `validation_ce_vs_tokens.csv`, script `team/experiments/02_final_3b/plot_validation.py`), `comparison_3b.png` (same curves, unannotated) and `results/looped_naive_3b/losses.png` (training objectives). The raw data is in the `metrics.jsonl` files.
 
 ## Interpretation
 
