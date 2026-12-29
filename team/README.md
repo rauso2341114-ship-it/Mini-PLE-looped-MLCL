@@ -9,7 +9,7 @@ Everything outside `team/` is the professor's MiniPLE v1.1.0 plus the code chang
 ```
 team/
 ├── README.md            this page
-├── report/              final report (draft) and result.json
+├── report/              final report (PDF), Markdown draft and result.json
 ├── slides/              final presentation (PDF)
 ├── docs/                project guide and the list of changes from the professor's code
 └── experiments/         one folder per experiment, in the order we ran them
@@ -37,6 +37,7 @@ Each experiment folder has the same layout:
 
 | Document | What it is |
 |---|---|
+| [report/Looped-MiniPLE-Report-MLCL.pdf](report/Looped-MiniPLE-Report-MLCL.pdf) | Final report (PDF, course CVPR template, 2 pages + references) |
 | [report/REPORT.md](report/REPORT.md) | Final report (draft), following `templates/REPORT.md` |
 | [report/result.json](report/result.json) | Result metadata, following `templates/result.json` |
 | [slides/MLCL presentation FDS.pdf](slides/MLCL%20presentation%20FDS.pdf) | Final presentation (18 slides) |
