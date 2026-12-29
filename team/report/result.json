@@ -89,7 +89,12 @@
     "task_specific_outputs": [
       "not applicable (Track A)"
     ],
-    "test_set_status": "development (frozen validation) set only"
+    "test_set_status": "development (frozen validation) set only",
+    "checkpoint_download": {
+      "release": "https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/tag/final-checkpoint",
+      "final_l3_mix.pt": "https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/download/final-checkpoint/final_l3_mix.pt",
+      "target_checkpoint.pt": "https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/download/final-checkpoint/target_checkpoint.pt"
+    }
   },
   "timing": {
     "definition": "metrics.jsonl wall clock from the start event",

@@ -38,7 +38,7 @@ bash scripts/run_3b_experiment.sh      # CANDIDATE=naive is the default
 
 The launcher downloads and checks the data, trains `runs/looped_naive_3b`, scores the final and target checkpoints, downloads and re-scores the supplied baseline, saves checkpoint hashes and the environment, and packs the results without `.pt` files. Step-by-step instructions: `team/experiments/02_final_3b/RUN.md`.
 
-**Loading and using the checkpoint.** Download `final_l3_mix.pt` from the course artifact storage into `runs/looped_naive_3b/` and check it with `sha256sum runs/looped_naive_3b/final_l3_mix.pt` (expected `4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27`). The checkpoint stores its own `model_config` (including the loop settings), so the standard scripts load it with no extra flags:
+**Loading and using the checkpoint.** Download `final_l3_mix.pt` from the [`final-checkpoint` release](https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/tag/final-checkpoint) into `runs/looped_naive_3b/` (for example `curl -L -o runs/looped_naive_3b/final_l3_mix.pt https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/download/final-checkpoint/final_l3_mix.pt`) and check it with `sha256sum runs/looped_naive_3b/final_l3_mix.pt` (expected `4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27`). The checkpoint stores its own `model_config` (including the loop settings), so the standard scripts load it with no extra flags:
 
 ```bash
 # Frozen validation loss (expected 2.9880669489502907)
@@ -137,8 +137,8 @@ Plots: `team/experiments/02_final_3b/results/validation_ce_vs_tokens.png` (valid
 
 | Artifact | Location |
 |---|---|
-| Final checkpoint `final_l3_mix.pt` | Course artifact storage; SHA256 `4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27` |
-| Target checkpoint `target_checkpoint.pt` (step 17,500) | SHA256 `5873d40c76194ef745f63e96d59feecf8d2138abfab260ad3c76ed823cd20d04` |
+| Final checkpoint `final_l3_mix.pt` | [GitHub release `final-checkpoint`](https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/tag/final-checkpoint); SHA256 `4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27` |
+| Target checkpoint `target_checkpoint.pt` (step 17,500) | [GitHub release `final-checkpoint`](https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/tag/final-checkpoint); SHA256 `5873d40c76194ef745f63e96d59feecf8d2138abfab260ad3c76ed823cd20d04` |
 | Metrics, logs, evaluations, environment | `team/experiments/02_final_3b/results/` |
 | Pilot evidence | `team/experiments/01_pilots/results/` |
 | Experiment ledger | `templates/PROPOSAL.md` |

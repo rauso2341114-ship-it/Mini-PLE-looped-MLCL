@@ -60,6 +60,6 @@ This repository has a **single branch, `main`**, with the final version. Earlier
 
 ## Model checkpoint
 
-The final checkpoint `final_l3_mix.pt` (~1.4 GB) is not in Git. Its SHA256 is
+The checkpoints are not in Git: they are in the [`final-checkpoint` release](https://github.com/rauso2341114-ship-it/Mini-PLE-looped-MLCL/releases/tag/final-checkpoint) (`final_l3_mix.pt` and `target_checkpoint.pt`, ~1.4 GB each). The final checkpoint's SHA256 is
 `4e55700e0b2d681d1d1560dbe74351ca16aa0d1ab76c726f5b5d008b22354e27`
-(all hashes: [experiments/02_final_3b/results/looped_naive_3b/checkpoints.sha256](experiments/02_final_3b/results/looped_naive_3b/checkpoints.sha256)). It goes to the course artifact storage.
+(all hashes: [experiments/02_final_3b/results/looped_naive_3b/checkpoints.sha256](experiments/02_final_3b/results/looped_naive_3b/checkpoints.sha256)). Loading and evaluation commands: [report/REPORT.md](report/REPORT.md).
