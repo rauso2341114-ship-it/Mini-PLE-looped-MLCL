@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "draft_preliminary_single_seed",
+  "status": "complete_preliminary_single_seed",
   "track": "A (primary); B reported as secondary",
   "run_name": "looped_naive_3b",
   "hypothesis": "Running MiniPLE blocks 6-13 twice with shared weights (26 virtual layers, same 146,496,016 parameters) lowers full-vocabulary validation CE at the fixed 3B-token budget.",
@@ -37,7 +37,7 @@
     "optimizer_and_schedule": "MuonAdamW (Muon 8e-4, AdamW 6e-4, wd 0.1); WSD: warmup 62 steps, stable to 12,817, linear cooldown to 18,310; sampled softmax then full softmax",
     "precision": "bf16",
     "eval_grid_tokens": 40960000,
-    "all_attempts_gpu_hours": 25.9
+    "all_attempts_gpu_hours": 25.8
   },
   "evaluation": {
     "final_ce": 2.9880669489502907,
